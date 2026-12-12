@@ -24,7 +24,10 @@
           return Promise.resolve({ data: null });   // no fake success (that would also count a Google Ads/Analytics conversion)
         }
         var src = data instanceof FormData ? Object.fromEntries(data.entries()) : (data || {});
-        var out = { access_key: FL_FORMS.key, subject: FL_FORMS.subject, from_name: 'fablink.com website', page: location.href };
+        // Same subject + "New Form Submission" words as Eversite's emails: Zendesk's "Sales Team Asignement to Matt From
+        // Fablink.com" trigger looks for those words and sends the ticket to the Sales group (Claude 2026-12-12).
+        var who = (src.name || src.company || src.email || 'website visitor');
+        var out = { access_key: FL_FORMS.key, subject: 'Fablink Inquiry: ' + who, from_name: 'FabLink', 'New Form Submission': 'fablink.com website form', page: location.href };
         for (var k in src) {
           if (/^(g-recaptcha-response|userId|pageId|requestPath)$/.test(k) || src[k] === null || src[k] === '') continue;
           out[labelOf(k)] = Array.isArray(src[k]) ? src[k].join(', ') : src[k];
