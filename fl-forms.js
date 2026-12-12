@@ -46,8 +46,9 @@
   }
   if (!install()) { var n = 0, t = setInterval(function () { if (install() || ++n > 40) clearInterval(t); }, 250); }
 
-  // Newsletter box (footer): a page script cancels the plain form post, so send it to MailChimp ourselves
-  // (MailChimp's own "post-json" address) and show MailChimp's answer under the box.
+  // Newsletter box (footer): a page script cancels the plain form post, so nothing ever reached MailChimp.
+  // Catch the submit first, check the address, then send the form ourselves (form.submit() skips that script).
+  // MailChimp opens its own "almost finished / confirm" page in a new tab, as its embedded forms always do.
   window.addEventListener('submit', function (e) {
     var f = e.target;
     if (!f || f.id !== 'mc-embedded-subscribe-form') return;
@@ -55,19 +56,11 @@
     var email = (f.EMAIL && f.EMAIL.value || '').trim();
     var msg = f.querySelector('.fl-nl-msg');
     if (!msg) { msg = document.createElement('div'); msg.className = 'fl-nl-msg'; msg.style.cssText = 'margin-top:8px;font-size:14px;line-height:1.4;color:#fff'; f.appendChild(msg); }
-    function say(t) { msg.textContent = t; }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { say('Please enter a valid email address.'); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = 'Please enter a valid email address.'; return; }
     var honey = f.querySelector('input[name^="b_"]');
     if (honey && honey.value) return;   // bot trap filled in: drop it quietly
-    var cb = 'flnl' + Date.now(), s = document.createElement('script');
-    var url = f.action.replace('/subscribe/post?', '/subscribe/post-json?') + '&EMAIL=' + encodeURIComponent(email) + '&c=' + cb;
-    say('Sending...');
-    window[cb] = function (r) {
-      delete window[cb]; s.remove();
-      if (r && r.result === 'success') { say('Thank you! Please check your email to confirm your subscription.'); f.EMAIL.value = ''; }
-      else { var t = (r && r.msg || '').replace(/<[^>]*>/g, '').replace(/^\d+\s*-\s*/, ''); say(/already subscribed/i.test(t) ? 'You are already subscribed - thank you!' : (t || 'Sorry, that did not go through. Please try again.')); }
-    };
-    s.onerror = function () { say('Sorry, that did not go through. Please try again.'); };
-    s.src = url; document.body.appendChild(s);
+    f.EMAIL.value = email;
+    HTMLFormElement.prototype.submit.call(f);
+    msg.textContent = 'Thank you! Please finish in the MailChimp window that opened.';
   }, true);
 })();
