@@ -1,0 +1,17 @@
+
+/* cached asset-dumpf9269793ae1e9b9d734af6742f3a20f5f9a759a9: */
+    if (document.getElementsByClassName("f_cbb1H").length > 0) {
+        const links = document.querySelectorAll("#resources-nav a[href]")
+
+for(var idx = 0; idx < links.length; idx++) {
+	console.log(links[idx].href, window.location.pathname);
+	if (links[idx].getAttribute("href") === window.location.pathname) {
+		links[idx].classList.add("active");
+	}
+}
+    }
+/* cached asset-dump6a95b067c50f5d3b9a8a8fd39a57da7406516dbd: */
+    if (document.getElementsByClassName("f_cbc9F").length > 0) {
+        var csrfToken = document.querySelector("meta[name='csrf-token']").content;
+document.querySelector("#resources-search input[type=hidden]").value = csrfToken;
+    }

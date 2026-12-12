@@ -1,0 +1,9 @@
+/* FabLink's own icons (Claude 2026-12-12): replace the paid Font Awesome kit. Same sizes as before. */
+i.fal,i.fas{display:inline-block;height:1em;vertical-align:-.125em;background-color:currentColor;font-style:normal;
+ -webkit-mask:var(--fl-i) no-repeat center/contain;mask:var(--fl-i) no-repeat center/contain}
+i.fa-plus{width:.875em;--fl-i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512' fill='none' stroke='%23000' stroke-width='32' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M224 80v352M48 256h352'/%3E%3C/svg%3E")}
+i.fa-minus{width:.875em;--fl-i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512' fill='none' stroke='%23000' stroke-width='32' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M48 256h352'/%3E%3C/svg%3E")}
+i.fa-chevron-circle-right{width:1em;--fl-i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512' fill='none' stroke='%23000' stroke-width='32' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='256' cy='256' r='232'/%3E%3Cpath d='M216 152l104 104-104 104'/%3E%3C/svg%3E")}
+i.fa-spinner-third{width:1em;--fl-i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512' fill='none' stroke='%23000' stroke-width='32' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath stroke-width='64' d='M256 40a216 216 0 0 1 187 108'/%3E%3C/svg%3E")}
+.fa-spin{animation:fl-spin 1s linear infinite}
+@keyframes fl-spin{to{transform:rotate(360deg)}}

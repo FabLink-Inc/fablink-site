@@ -1,0 +1,1 @@
+window.__forgePageBlockData = '__forgePageBlockData' in window ? window.__forgePageBlockData : {};window.__forgePageBlockData = Object.assign(window.__forgePageBlockData, {"7682":{"form_id":"download-form","form_fields":{"g-recaptcha-response":null,"name":null,"email":null,"company":null,"phone":null,"interested":[]},"_page":{"id":34,"title":"PractiCAM"},"_elements":[]}});

@@ -1,0 +1,7 @@
+/* Free font (Chakra Petch, SIL Open Font License) served under the name "industry", replacing the Adobe Fonts kit; size-adjust makes each weight as wide as Industry was (Claude 2026-12-12). */
+@font-face{font-family:industry;font-style:italic;font-weight:300;font-display:swap;size-adjust:99.92%;src:url(/fonts/chakra-petch-300i.woff2) format('woff2')}
+@font-face{font-family:industry;font-style:italic;font-weight:400;font-display:swap;size-adjust:99.14%;src:url(/fonts/chakra-petch-400i.woff2) format('woff2')}
+@font-face{font-family:industry;font-style:italic;font-weight:700;font-display:swap;size-adjust:96.94%;src:url(/fonts/chakra-petch-700i.woff2) format('woff2')}
+@font-face{font-family:industry;font-style:normal;font-weight:300;font-display:swap;size-adjust:99.92%;src:url(/fonts/chakra-petch-300.woff2) format('woff2')}
+@font-face{font-family:industry;font-style:normal;font-weight:400;font-display:swap;size-adjust:99.14%;src:url(/fonts/chakra-petch-400.woff2) format('woff2')}
+@font-face{font-family:industry;font-style:normal;font-weight:700;font-display:swap;size-adjust:96.94%;src:url(/fonts/chakra-petch-700.woff2) format('woff2')}
