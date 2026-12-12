@@ -5,7 +5,7 @@
 (function () {
   var FL_FORMS = {
     service: 'https://api.web3forms.com/submit',   // free plan: 250 emails a month, address hidden behind the key
-    key: '',                                        // access key (Web3Forms) - empty = not connected yet
+    key: '5b7d9878-0817-468b-b8ac-cceb237002a3',    // Web3Forms form "fablink.com website forms" (sales@fablink.com account), public key
     subject: 'New website inquiry - fablink.com',
     thanks: 'Thank you! Your message was sent. A member of our team will be in touch shortly.'
   };
